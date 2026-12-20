@@ -310,3 +310,6 @@ textarea.inp{min-height:130px;resize:vertical}
 .scroll-x{overflow-x:auto}
 .chart-title{font-weight:600;font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
 .chart-sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+
+/* เว้นบรรทัดตามที่พิมพ์ไว้ในรายละเอียดและบันทึกของงาน */
+.task .t-detail{white-space:pre-line;overflow-wrap:anywhere}

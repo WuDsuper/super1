@@ -64,7 +64,7 @@ function draw(t){
       <p class="indent">ดำเนินการแล้วเสร็จ ${tasks.filter(x => x.status === 'เสร็จแล้ว').length} รายการ จากทั้งหมด ${tasks.length} รายการ คิดเป็นร้อยละ ${D.pct(tasks)}</p>
       <table class="t"><thead><tr><th style="width:7%">ที่</th><th>รายการ</th><th style="width:18%">หมวด</th><th style="width:15%">สถานะ</th><th style="width:16%">หลักฐาน</th></tr></thead><tbody>
       ${tasks.map((x,i) => { const a = parseAtt(x.attachments), ev = [a.length ? `ไฟล์ ${a.length} รายการ` : '', x.evidenceUrl ? 'ลิงก์' : ''].filter(Boolean).join(', ');
-        return `<tr><td class="c">${i+1}</td><td>${esc(x.title)}${x.detail ? `<div class="small">${esc(x.detail)}</div>` : ''}</td><td>${esc(menuName(x.menuId))}</td><td>${esc(x.status||'ยังไม่เริ่ม')}</td><td>${ev || '-'}</td></tr>`; }).join('')}
+        return `<tr><td class="c">${i+1}</td><td>${esc(x.title)}${x.detail ? `<div class="small pre">${esc(x.detail)}</div>` : ''}</td><td>${esc(menuName(x.menuId))}</td><td>${esc(x.status||'ยังไม่เริ่ม')}</td><td>${ev || '-'}</td></tr>`; }).join('')}
       </tbody></table>` : ''}
     ${R.sec.photos && photos.length ? `<div class="avoid">${H('ภาพกิจกรรม')}<div class="photos">${photos.slice(0, R.maxPhotos).map(a => `<figure><img src="${esc(attSrc(a, 800))}" alt=""><figcaption>${esc(a.name||'')}</figcaption></figure>`).join('')}</div>
       ${photos.length > R.maxPhotos ? `<p class="small">ภาพทั้งหมด ${photos.length} ภาพ ดูเพิ่มเติมได้จาก QR Code แฟ้มผลงาน</p>` : ''}</div>` : ''}
